@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Hub | Multi-Number Virtual SMS & OTP Panel</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- QRious Scannable QR Code Generator (Level H Error Correction for Center Logo) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060B19',
+                            900: '#0B1120',
+                            850: '#111827',
+                            800: '#1E293B',
+                            700: '#334155',
+                        }
+                    },
+                    keyframes: {
+                        shake: {
+                            '0%, 100%': { transform: 'translateX(0)' },
+                            '20%, 60%': { transform: 'translateX(-6px)' },
+                            '40%, 80%': { transform: 'translateX(6px)' }
+                        }
+                    },
+                    animation: {
+                        shake: 'shake 0.35s ease-in-out'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white overflow-hidden">
+
+    <!-- ================================================================== -->
+    <!-- FULL-SCREEN ₹50 PAYMENT & ACCESS PASSWORD LOCK GATE (INITIAL VIEW) -->
+    <!-- ================================================================== -->
+    <div id="access-lock-gate" class="fixed inset-0 z-50 bg-navy-950/95 backdrop-blur-xl overflow-y-auto flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
+            
+            <!-- Top Dark Navy Header -->
+            <div class="bg-gradient-to-br from-navy-950 via-navy-900 to-blue-950 px-6 py-5 text-white relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-blue-500/10 blur-2xl pointer-events-none"></div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center shadow-lg shadow-blue-500/25">
+                            <i data-lucide="shield-lock" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <span class="font-extrabold text-lg tracking-tight">OTP<span class="text-blue-400">Hub</span></span>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                        <i data-lucide="crown" class="w-3.5 h-3.5"></i> VIP Access • ₹50
+                    </span>
+                </div>
+                <h2 class="text-base sm:text-lg font-bold text-white leading-snug">Pay ₹50 & Enter Access Password</h2>
+                <p class="text-xs text-slate-300 mt-0.5">Multi-Number Virtual SMS & Instant OTP Receiver</p>
+            </div>
+
+            <!-- QR Payment Card Section -->
+            <div class="p-5 sm:p-6 space-y-5">
+                <div class="bg-[#161513] rounded-2xl p-5 text-center text-white shadow-inner border border-amber-500/20 relative overflow-hidden">
+                    <!-- Decorative Floating Coins & Cash Accents matching FamApp QR -->
+                    <div class="pointer-events-none absolute -top-2 left-6 w-12 h-6 rounded-full bg-emerald-600/25 rotate-12 blur-[0.5px]"></div>
+                    <div class="pointer-events-none absolute bottom-3 right-3 w-14 h-7 rounded-md bg-emerald-500/20 -rotate-12 border border-emerald-400/20"></div>
+                    <div class="pointer-events-none absolute top-14 right-4 w-5 h-5 rounded-full bg-amber-400/30 border border-amber-300/40"></div>
+                    <div class="pointer-events-none absolute bottom-12 left-5 w-4 h-4 rounded-full bg-amber-500/30 border border-amber-300/40"></div>
+
+                    <!-- Profile Header matching Shaury jaiswar FamApp QR Card -->
+                    <div class="relative z-10 flex flex-col items-center justify-center mb-3.5">
+                        <div class="flex items-center justify-center gap-2">
+                            <p class="text-base sm:text-lg font-extrabold tracking-wide text-white">Shaury jaiswar</p>
+                            <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-500/35 text-emerald-300 font-mono font-bold text-xs">₹50</span>
+                        </div>
+                        <button type="button" onclick="copyToClipboard('shaury5@fam', 'UPI ID shaury5@fam copied!')" class="mt-1.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-mono text-slate-200 transition">
+                            <span>shaury5@fam</span>
+                            <i data-lucide="copy" class="w-3 h-3 text-amber-400"></i>
+                        </button>
+                    </div>
+
+                    <!-- Guaranteed-Visible Scannable FamApp QR Code Container -->
+                    <div class="relative z-10 mx-auto w-56 h-56 sm:w-60 sm:h-60 rounded-2xl bg-[#1b1a17] p-3.5 shadow-2xl border border-white/10 flex items-center justify-center overflow-hidden">
+                        <!-- Real Scannable Canvas QR (Ivory #f3efe6 on Dark #1b1a17, Level H) -->
+                        <canvas id="famapp-qr-canvas" class="w-full h-full block rounded-lg"></canvas>
+
+                        <!-- Circular FamApp Center Bird Emblem -->
+                        <div id="famapp-center-badge" class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                            <div class="w-11 h-11 rounded-full bg-[#2b1e0e] border-2 border-[#f3efe6] shadow-lg flex items-center justify-center">
+                                <svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <path d="M9 11.5C14.5 11.5 19.5 13.8 25.5 11.5C23.2 15.2 19.4 16.9 14.5 17.2L13.6 19.6C17.8 19.6 21.1 19.2 24.2 17.8C22.4 20.8 19.2 22.4 14.5 22.8L12.6 27.5L9.2 26.2L13.1 16.2C11.4 15.1 10.1 13.5 9 11.5Z" fill="#F59E0B"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Optional Local Image Overlay (Displays if 1000180552.jpg is placed next to index.html) -->
+                        <img 
+                            src="1000180552.jpg" 
+                            alt="Shaury jaiswar FamApp QR Code" 
+                            onload="this.classList.remove('hidden'); document.getElementById('famapp-center-badge').classList.add('hidden');"
+                            onerror="this.remove()"
+                            class="hidden absolute inset-0 w-full h-full object-cover bg-[#1b1a17] select-none"
+                        />
+                    </div>
+
+                    <p class="relative z-10 text-xs font-medium text-slate-300 mt-3.5">
+                        Scan to pay <span class="text-amber-400 font-bold">₹50</span> with any UPI app
+                    </p>
+                </div>
+
+                <!-- Step-by-Step Instructions -->
+                <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 space-y-2 text-xs text-slate-600">
+                    <div class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-blue-600 text-white font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">1</span>
+                        <p>Scan the QR code above and pay <strong class="text-navy-900">₹50</strong> via GPay, PhonePe, Paytm, or any UPI app.</p>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-blue-600 text-white font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">2</span>
+                        <p>Send payment screenshot to <strong class="text-navy-900">Admin</strong> to receive your personal <strong class="text-navy-900">Access Password</strong>.</p>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-blue-600 text-white font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">3</span>
+                        <p>Enter your <strong class="text-navy-900">Access Password</strong> below to unlock the Multi-Number OTP Panel.</p>
+                    </div>
+                </div>
+
+                <!-- Password Input & Unlock Form -->
+                <form onsubmit="handleUnlockPanel(event)" class="space-y-3">
+                    <div>
+                        <label for="gate-password-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                            Enter Access Password
+                        </label>
+                        <div id="password-input-wrapper" class="relative">
+                            <div class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                                <i data-lucide="key-round" class="w-4 h-4"></i>
+                            </div>
+                            <input 
+                                type="password" 
+                                id="gate-password-input" 
+                                autocomplete="off"
+                                placeholder="Enter password from Admin" 
+                                class="w-full pl-10 pr-11 py-3.5 rounded-xl border border-slate-300 bg-white text-navy-900 font-mono font-bold text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                            />
+                            <button 
+                                type="button" 
+                                onclick="toggleGatePasswordVisibility()" 
+                                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy-900 p-1 transition"
+                                aria-label="Show or hide password"
+                            >
+                                <i id="gate-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Error Alert Box (Hidden by default) -->
+                    <div id="gate-error-box" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-3 flex items-start gap-2.5 text-rose-700">
+                        <i data-lucide="alert-octagon" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"></i>
+                        <p id="gate-error-text" class="text-xs font-semibold leading-relaxed">
+                            Incorrect Access Password. Pay ₹50 &amp; get password from Admin.
+                        </p>
+                    </div>
+
+                    <button 
+                        type="submit" 
+                        class="w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2 text-sm"
+                    >
+                        <i data-lucide="unlock" class="w-4 h-4"></i>
+                        <span>Unlock OTP Panel</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- MAIN OTP HUB PANEL (LOCKED & HIDDEN UNTIL PASSWORD IS VERIFIED)    -->
+    <!-- ================================================================== -->
+    <div id="main-otp-panel" class="hidden flex-1 flex flex-col">
+
+    <!-- Top Dark Navy Header Bar -->
+    <header class="bg-navy-900 text-white sticky top-0 z-40 shadow-lg border-b border-navy-800">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center shadow-lg shadow-blue-500/20">
+                    <i data-lucide="sim-card" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-extrabold text-lg tracking-tight leading-none">OTP<span class="text-blue-400">Hub</span></h1>
+                        <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live SMS Gateway
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 font-medium mt-0.5">Multi-Number Virtual SMS Receiver • Instant OTP</p>
+                </div>
+            </div>
+
+            <!-- Right Controls: Active Counter & Lock Panel Button -->
+            <div class="flex items-center gap-2.5 sm:gap-3 ml-auto">
+                <!-- Active Sessions Pill -->
+                <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-850 border border-navy-800 text-xs">
+                    <span class="w-2 h-2 rounded-full bg-blue-500 animate-ping"></span>
+                    <span class="text-slate-400 hidden sm:inline">Active Numbers:</span>
+                    <strong id="header-active-count" class="font-mono text-white text-sm">0</strong>
+                </div>
+
+                <!-- Re-Lock Panel Button -->
+                <button onclick="lockOtpPanel()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold transition" title="Lock OTP Panel">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                    <span>Lock Panel</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Floating Incoming SMS Alert Banner -->
+    <div id="sms-alert-banner" class="fixed top-20 right-4 z-50 w-[92%] max-w-sm transform translate-x-[120%] opacity-0 transition-all duration-500 ease-out pointer-events-none">
+        <div class="bg-navy-900/95 backdrop-blur-md text-white p-4 rounded-2xl shadow-2xl border border-emerald-500/40 flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-400">
+                <i data-lucide="message-square-check" class="w-5 h-5"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                    <span id="banner-service" class="text-xs font-bold text-emerald-400 uppercase tracking-wider">New OTP Received</span>
+                    <button onclick="hideSmsBanner()" class="text-slate-400 hover:text-white p-0.5">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <p id="banner-phone" class="font-mono text-xs text-slate-300 mt-0.5">+91 98204 51920</p>
+                <div class="mt-2 flex items-center justify-between gap-2 bg-navy-950 px-3 py-1.5 rounded-lg border border-navy-800">
+                    <span class="text-xs text-slate-400">OTP Code:</span>
+                    <span id="banner-otp" class="font-mono font-bold text-base text-white tracking-widest">849201</span>
+                    <button id="banner-copy-btn" class="text-xs font-semibold text-blue-400 hover:text-blue-300">Copy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- General Action Toast (Bottom Center/Right) -->
+    <div id="action-toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 sm:left-auto sm:right-5 sm:translate-x-0 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-navy-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-navy-700 flex items-center gap-2.5 text-sm font-medium whitespace-nowrap">
+            <i id="toast-icon" data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <span id="toast-msg">Copied to clipboard</span>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- ======================================================== -->
+            <!-- LEFT SIDEBAR (4 Cols): BUY / RENT VIRTUAL NUMBER PANEL   -->
+            <!-- ======================================================== -->
+            <aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
+                
+                <!-- Buy Virtual Number Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+                    <!-- Dark Navy Card Header -->
+                    <div class="bg-gradient-to-r from-navy-900 to-navy-800 px-5 py-4 text-white flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-blue-600/30 border border-blue-400/30 flex items-center justify-center text-blue-300">
+                                <i data-lucide="smartphone" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-bold text-base leading-tight">Get Virtual Number</h2>
+                                <p class="text-[11px] text-blue-200">Instant activation (15 min session)</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-mono font-bold bg-emerald-500/20 border border-emerald-400/30 px-2.5 py-1 rounded-md text-emerald-300">Free</span>
+                    </div>
+
+                    <!-- Selector Form -->
+                    <div class="p-5 space-y-4">
+                        <!-- Step 1: Select Country -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label class="text-xs font-bold uppercase tracking-wider text-slate-500">1. Select Country</label>
+                                <span id="country-stock-badge" class="text-[11px] font-semibold text-emerald-600">48,210 pcs available</span>
+                            </div>
+                            <div class="relative">
+                                <select id="select-country" onchange="updateOrderSummary()" class="w-full appearance-none bg-slate-50 border border-slate-300 hover:border-blue-500 text-navy-900 font-semibold text-sm rounded-xl px-3.5 py-3 pr-10 focus:outline-none focus:ring-2 focus:ring-blue-600 transition cursor-pointer">
+                                    <!-- Populated via JS -->
+                                </select>
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Select App / Service -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label class="text-xs font-bold uppercase tracking-wider text-slate-500">2. Select Service / App</label>
+                                <span class="text-[11px] text-slate-400">Multi-SMS supported</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1" id="service-grid">
+                                <!-- Service Pills Populated via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Selection Summary & Activate CTA -->
+                        <div class="pt-2 border-t border-slate-100">
+                            <div class="flex items-center justify-between bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200/70 mb-3">
+                                <div>
+                                    <p class="text-[11px] text-slate-500 font-medium">Selected Configuration</p>
+                                    <p id="selected-summary-label" class="text-xs font-bold text-navy-900">🇮🇳 India • WhatsApp</p>
+                                </div>
+                                <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">Instant</span>
+                            </div>
+
+                            <button onclick="handleGetVirtualNumber()" class="w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2 text-sm">
+                                <i data-lucide="zap" class="w-4 h-4 fill-current"></i>
+                                <span>Get Virtual Number</span>
+                            </button>
+                            <p class="text-[11px] text-center text-slate-400 mt-2">
+                                Number stays active for 15 minutes to receive unlimited OTPs.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Auto-Receive Demo Mode Card -->
+                <div class="bg-navy-900 text-white rounded-2xl p-4 shadow-md border border-navy-800 flex items-center justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="bot" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Auto-Receive Demo SMS</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">Automatically delivers simulated OTPs to waiting numbers every ~6s.</p>
+                        </div>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                        <input type="checkbox" id="auto-sms-toggle" checked onchange="toggleAutoSmsMode()" class="sr-only peer">
+                        <div class="w-11 h-6 bg-navy-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                    </label>
+                </div>
+
+            </aside>
+
+            <!-- ======================================================== -->
+            <!-- RIGHT MAIN AREA (8 Cols): ACTIVE NUMBERS & LIVE INBOX    -->
+            <!-- ======================================================== -->
+            <section class="lg:col-span-8 space-y-6">
+
+                <!-- Top Toolbar: Filter Tabs, Search & Simulate Button -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/90 space-y-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <h2 class="font-extrabold text-navy-900 text-base sm:text-lg">Active Virtual Numbers</h2>
+                            <span id="active-total-pill" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-blue-100 text-blue-700">0</span>
+                        </div>
+
+                        <button onclick="simulateNextWaitingSms()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+                            <i data-lucide="zap" class="w-3.5 h-3.5 fill-current"></i>
+                            <span>Trigger Next Demo OTP</span>
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                        <!-- Status Filter Tabs -->
+                        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+                            <button onclick="setActiveFilter('ALL')" data-filter="ALL" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white transition whitespace-nowrap">
+                                All (<span id="count-all">0</span>)
+                            </button>
+                            <button onclick="setActiveFilter('WAITING')" data-filter="WAITING" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition whitespace-nowrap">
+                                Waiting (<span id="count-waiting">0</span>)
+                            </button>
+                            <button onclick="setActiveFilter('RECEIVED')" data-filter="RECEIVED" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition whitespace-nowrap">
+                                OTP Received (<span id="count-received">0</span>)
+                            </button>
+                        </div>
+
+                        <!-- Search Input -->
+                        <div class="relative flex-1 sm:max-w-xs">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input type="text" id="search-active-input" oninput="renderActiveNumbers()" placeholder="Search number, app, country..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-navy-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Numbers Cards Grid -->
+                <div id="active-numbers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Empty State (Shown when no numbers match filter/search) -->
+                <div id="empty-active-state" class="hidden bg-white rounded-2xl p-10 text-center border border-dashed border-slate-300">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="inbox" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-navy-900 text-sm">No active numbers found</h3>
+                    <p class="text-xs text-slate-500 mt-1">Clear your search filter or activate a new virtual number from the left panel.</p>
+                </div>
+
+                <!-- Recent History Table -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+                    <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="history" class="w-4 h-4 text-slate-500"></i>
+                            <h3 class="font-bold text-navy-900 text-sm">Recent SMS History</h3>
+                        </div>
+                        <span id="history-count-badge" class="text-xs font-semibold text-slate-500">0 records</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-50/60 border-b border-slate-200/70 text-[11px] uppercase tracking-wider text-slate-500">
+                                    <th class="py-2.5 px-4 font-bold">Number</th>
+                                    <th class="py-2.5 px-4 font-bold">Service</th>
+                                    <th class="py-2.5 px-4 font-bold">OTP Code</th>
+                                    <th class="py-2.5 px-4 font-bold text-right">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-table-body" class="divide-y divide-slate-100">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    </div><!-- End #main-otp-panel -->
+
+    <!-- Hidden textarea for safe clipboard copying -->
+    <textarea id="clipboard-helper" class="fixed -left-[9999px] top-0 opacity-0" aria-hidden="true"></textarea>
+
+    <!-- Application Logic -->
+    <script>
+        // ==========================================================
+        // 0. ₹50 PAYMENT & ACCESS PASSWORD LOCK GATE LOGIC
+        // ==========================================================
+        const PANEL_UNLOCK_STORAGE_KEY = 'otphub_vip_unlocked';
+        const VALID_ACCESS_CODES = ['703920'];
+
+        function toggleGatePasswordVisibility() {
+            const input = document.getElementById('gate-password-input');
+            const eyeIcon = document.getElementById('gate-eye-icon');
+            if (!input || !eyeIcon) return;
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                eyeIcon.setAttribute('data-lucide', 'eye-off');
+            } else {
+                input.type = 'password';
+                eyeIcon.setAttribute('data-lucide', 'eye');
+            }
+            lucide.createIcons();
+        }
+
+        function handleUnlockPanel(event) {
+            if (event) event.preventDefault();
+            const input = document.getElementById('gate-password-input');
+            const wrapper = document.getElementById('password-input-wrapper');
+            const errorBox = document.getElementById('gate-error-box');
+            const entered = (input.value || '').trim();
+
+            if (VALID_ACCESS_CODES.includes(entered)) {
+                errorBox.classList.add('hidden');
+                sessionStorage.setItem(PANEL_UNLOCK_STORAGE_KEY, 'true');
+                revealMainOtpPanel();
+                showToast('Access granted! Welcome to OTPHub.');
+            } else {
+                errorBox.classList.remove('hidden');
+                input.classList.add('border-rose-500', 'ring-2', 'ring-rose-500/20');
+                wrapper.classList.remove('animate-shake');
+                void wrapper.offsetWidth; // trigger reflow for repeated shake
+                wrapper.classList.add('animate-shake');
+                input.focus();
+                input.select();
+            }
+        }
+
+        function revealMainOtpPanel() {
+            const gate = document.getElementById('access-lock-gate');
+            const mainPanel = document.getElementById('main-otp-panel');
+            if (gate) gate.classList.add('hidden');
+            if (mainPanel) mainPanel.classList.remove('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function lockOtpPanel() {
+            sessionStorage.removeItem(PANEL_UNLOCK_STORAGE_KEY);
+            const gate = document.getElementById('access-lock-gate');
+            const mainPanel = document.getElementById('main-otp-panel');
+            const input = document.getElementById('gate-password-input');
+            const errorBox = document.getElementById('gate-error-box');
+
+            if (input) {
+                input.value = '';
+                input.type = 'password';
+                input.classList.remove('border-rose-500', 'ring-2', 'ring-rose-500/20');
+            }
+            if (errorBox) errorBox.classList.add('hidden');
+            if (mainPanel) mainPanel.classList.add('hidden');
+            if (gate) gate.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+            hideSmsBanner();
+        }
+
+        function checkInitialGateState() {
+            renderFamAppQrCode();
+            if (sessionStorage.getItem(PANEL_UNLOCK_STORAGE_KEY) === 'true') {
+                revealMainOtpPanel();
+            } else {
+                const gate = document.getElementById('access-lock-gate');
+                const mainPanel = document.getElementById('main-otp-panel');
+                if (gate) gate.classList.remove('hidden');
+                if (mainPanel) mainPanel.classList.add('hidden');
+                document.body.classList.add('overflow-hidden');
+            }
+        }
+
+        function renderFamAppQrCode() {
+            const canvas = document.getElementById('famapp-qr-canvas');
+            if (!canvas) return;
+
+            const upiPayload = 'upi://pay?pa=shaury5@fam&pn=Shaury%20jaiswar&am=50&cu=INR';
+
+            if (typeof QRious !== 'undefined') {
+                new QRious({
+                    element: canvas,
+                    value: upiPayload,
+                    size: 480,
+                    background: '#1b1a17',
+                    foreground: '#f3efe6',
+                    level: 'H',
+                    padding: 8
+                });
+            } else {
+                // Fallback deterministic QR matrix on canvas if CDN is offline
+                const ctx = canvas.getContext('2d');
+                canvas.width = 250;
+                canvas.height = 250;
+                ctx.fillStyle = '#1b1a17';
+                ctx.fillRect(0, 0, 250, 250);
+                ctx.fillStyle = '#f3efe6';
+
+                const drawFinder = (x, y) => {
+                    ctx.fillRect(x, y, 56, 56);
+                    ctx.fillStyle = '#1b1a17';
+                    ctx.fillRect(x + 8, y + 8, 40, 40);
+                    ctx.fillStyle = '#f3efe6';
+                    ctx.fillRect(x + 16, y + 16, 24, 24);
+                };
+                drawFinder(14, 14);
+                drawFinder(180, 14);
+                drawFinder(14, 180);
+
+                let seed = 70392050;
+                for (let r = 0; r < 28; r++) {
+                    for (let c = 0; c < 28; c++) {
+                        if ((r < 8 && c < 8) || (r < 8 && c >= 20) || (r >= 20 && c < 8) || (r >= 10 && r <= 17 && c >= 10 && c <= 17)) continue;
+                        seed = (seed * 1664525 + 1013904223) % 4294967296;
+                        if ((seed & 1) === 1) {
+                            ctx.fillRect(14 + c * 8, 14 + r * 8, 6.5, 6.5);
+                        }
+                    }
+                }
+            }
+        }
+        // ==========================================================
+        // 1. CATALOG DATA
+        // ==========================================================
+        const COUNTRIES = [
+            { code: 'IN', name: 'India', dial: '+91', flag: '🇮🇳', stock: '48,210', sampleFormat: () => `+91 ${randDigits(5)} ${randDigits(5)}` },
+            { code: 'US', name: 'United States', dial: '+1', flag: '🇺🇸', stock: '31,940', sampleFormat: () => `+1 (${randDigits(3)}) ${randDigits(3)}-${randDigits(4)}` },
+            { code: 'UK', name: 'United Kingdom', dial: '+44', flag: '🇬🇧', stock: '19,405', sampleFormat: () => `+44 7${randDigits(3)} ${randDigits(6)}` },
+            { code: 'RU', name: 'Russia', dial: '+7', flag: '🇷🇺', stock: '62,110', sampleFormat: () => `+7 9${randDigits(2)} ${randDigits(3)}-${randDigits(2)}-${randDigits(2)}` },
+            { code: 'ID', name: 'Indonesia', dial: '+62', flag: '🇮🇩', stock: '54,800', sampleFormat: () => `+62 8${randDigits(2)}-${randDigits(4)}-${randDigits(4)}` },
+            { code: 'PH', name: 'Philippines', dial: '+63', flag: '🇵🇭', stock: '27,630', sampleFormat: () => `+63 9${randDigits(2)} ${randDigits(3)} ${randDigits(4)}` }
+        ];
+
+        const SERVICES = [
+            { id: 'whatsapp', name: 'WhatsApp', icon: 'message-circle', color: 'text-emerald-600', template: (otp) => `<#> Your WhatsApp code: ${otp.slice(0,3)}-${otp.slice(3)}. Don't share this code with others.` },
+            { id: 'telegram', name: 'Telegram', icon: 'send', color: 'text-sky-500', template: (otp) => `Telegram code: ${otp}. You can also tap on this link to log in: https://t.me/login/${otp}` },
+            { id: 'google', name: 'Google / Gmail', icon: 'mail', color: 'text-rose-500', template: (otp) => `G-${otp} is your Google verification code.` },
+            { id: 'amazon', name: 'Amazon', icon: 'shopping-bag', color: 'text-amber-600', template: (otp) => `${otp} is your Amazon OTP. Do not share it with anyone.` },
+            { id: 'flipkart', name: 'Flipkart', icon: 'package', color: 'text-blue-600', template: (otp) => `Flipkart: Your verification code is ${otp}. Valid for 10 minutes.` },
+            { id: 'instagram', name: 'Instagram', icon: 'instagram', color: 'text-pink-600', template: (otp) => `${otp} is your Instagram code. Don't share it.` },
+            { id: 'swiggy', name: 'Swiggy', icon: 'utensils', color: 'text-orange-500', template: (otp) => `${otp} is your Swiggy verification OTP. Happy ordering!` },
+            { id: 'zomato', name: 'Zomato', icon: 'flame', color: 'text-red-600', template: (otp) => `Your Zomato login OTP is ${otp}. Enjoy your meal!` },
+            { id: 'other', name: 'Any Other App', icon: 'shield-check', color: 'text-indigo-600', template: (otp) => `Your one-time verification code is ${otp}. Valid for 15 minutes.` }
+        ];
+
+        // ==========================================================
+        // 2. APPLICATION STATE (PRE-POPULATED ACTIVE NUMBERS)
+        // ==========================================================
+        let selectedCountryCode = 'IN';
+        let selectedServiceId = 'whatsapp';
+        let activeFilter = 'ALL';
+        let autoSmsEnabled = true;
+
+        // Rich list of 7 pre-populated active virtual numbers across countries & services
+        let activeNumbers = [
+            {
+                id: 'ACT-901',
+                countryCode: 'IN',
+                flag: '🇮🇳',
+                countryName: 'India',
+                phone: '+91 98204 51920',
+                serviceId: 'whatsapp',
+                serviceName: 'WhatsApp',
+                secondsRemaining: 842, // 14:02
+                status: 'RECEIVED',
+                messages: [
+                    {
+                        otp: '849201',
+                        text: "<#> Your WhatsApp code: 849-201. Don't share this code with others.",
+                        time: 'Just now'
+                    }
+                ]
+            },
+            {
+                id: 'ACT-902',
+                countryCode: 'IN',
+                flag: '🇮🇳',
+                countryName: 'India',
+                phone: '+91 70421 88912',
+                serviceId: 'telegram',
+                serviceName: 'Telegram',
+                secondsRemaining: 765, // 12:45
+                status: 'WAITING',
+                messages: []
+            },
+            {
+                id: 'ACT-903',
+                countryCode: 'US',
+                flag: '🇺🇸',
+                countryName: 'United States',
+                phone: '+1 (415) 890-3412',
+                serviceId: 'google',
+                serviceName: 'Google / Gmail',
+                secondsRemaining: 690, // 11:30
+                status: 'RECEIVED',
+                messages: [
+                    {
+                        otp: '391045',
+                        text: 'G-391045 is your Google verification code.',
+                        time: '1 min ago'
+                    }
+                ]
+            },
+            {
+                id: 'ACT-904',
+                countryCode: 'IN',
+                flag: '🇮🇳',
+                countryName: 'India',
+                phone: '+91 99583 10294',
+                serviceId: 'flipkart',
+                serviceName: 'Flipkart',
+                secondsRemaining: 815, // 13:35
+                status: 'WAITING',
+                messages: []
+            },
+            {
+                id: 'ACT-905',
+                countryCode: 'UK',
+                flag: '🇬🇧',
+                countryName: 'United Kingdom',
+                phone: '+44 7911 482019',
+                serviceId: 'instagram',
+                serviceName: 'Instagram',
+                secondsRemaining: 540, // 09:00
+                status: 'RECEIVED',
+                messages: [
+                    {
+                        otp: '620194',
+                        text: "620194 is your Instagram code. Don't share it.",
+                        time: '3 mins ago'
+                    }
+                ]
+            },
+            {
+                id: 'ACT-906',
+                countryCode: 'ID',
+                flag: '🇮🇩',
+                countryName: 'Indonesia',
+                phone: '+62 812-9481-2204',
+                serviceId: 'amazon',
+                serviceName: 'Amazon',
+                secondsRemaining: 880, // 14:40
+                status: 'WAITING',
+                messages: []
+            },
+            {
+                id: 'ACT-907',
+                countryCode: 'IN',
+                flag: '🇮🇳',
+                countryName: 'India',
+                phone: '+91 88002 64719',
+                serviceId: 'zomato',
+                serviceName: 'Zomato',
+                secondsRemaining: 430, // 07:10
+                status: 'WAITING',
+                messages: []
+            }
+        ];
+
+        // Completed / Released History Log
+        let smsHistory = [
+            {
+                phone: '+91 98110 77341',
+                flag: '🇮🇳',
+                service: 'Swiggy',
+                otp: '518392',
+                status: 'Completed'
+            },
+            {
+                phone: '+1 (212) 654-9081',
+                flag: '🇺🇸',
+                service: 'WhatsApp',
+                otp: '740281',
+                status: 'Completed'
+            },
+            {
+                phone: '+91 93104 22819',
+                flag: '🇮🇳',
+                service: 'Telegram',
+                otp: '—',
+                status: 'Cancelled'
+            }
+        ];
+
+        // ==========================================================
+        // 3. HELPER FUNCTIONS
+        // ==========================================================
+        function randDigits(len) {
+            let str = '';
+            for (let i = 0; i < len; i++) {
+                str += (i === 0 ? Math.floor(6 + Math.random() * 4) : Math.floor(Math.random() * 10));
+            }
+            return str;
+        }
+
+        function generateOtpCode() {
+            return Math.floor(100000 + Math.random() * 900000).toString();
+        }
+
+        function formatSeconds(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        // ==========================================================
+        // 4. INITIALIZATION & TIMERS
+        // ==========================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            checkInitialGateState();
+            renderCountryOptions();
+            renderServicePills();
+            updateOrderSummary();
+            renderActiveNumbers();
+            renderHistoryTable();
+            lucide.createIcons();
+
+            // Master 1-second countdown ticker for all active numbers
+            setInterval(() => {
+                let stateChanged = false;
+                for (let i = activeNumbers.length - 1; i >= 0; i--) {
+                    const item = activeNumbers[i];
+                    if (item.secondsRemaining > 0) {
+                        item.secondsRemaining--;
+                        const timerEl = document.getElementById(`timer-${item.id}`);
+                        if (timerEl) timerEl.textContent = formatSeconds(item.secondsRemaining);
+                    } else {
+                        // Timer expired -> move to history
+                        const hadSms = item.messages.length > 0;
+                        smsHistory.unshift({
+                            phone: item.phone,
+                            flag: item.flag,
+                            service: item.serviceName,
+                            otp: hadSms ? item.messages[0].otp : '—',
+                            status: hadSms ? 'Completed' : 'Expired'
+                        });
+                        activeNumbers.splice(i, 1);
+                        stateChanged = true;
+                    }
+                }
+                if (stateChanged) {
+                    renderActiveNumbers();
+                    renderHistoryTable();
+                }
+            }, 1000);
+
+            // Auto-Receive Demo SMS loop (only delivers banners when panel is unlocked)
+            setInterval(() => {
+                if (!autoSmsEnabled) return;
+                if (sessionStorage.getItem(PANEL_UNLOCK_STORAGE_KEY) !== 'true') return;
+                const waitingList = activeNumbers.filter(n => n.status === 'WAITING');
+                if (waitingList.length > 0) {
+                    const randomTarget = waitingList[Math.floor(Math.random() * waitingList.length)];
+                    deliverSmsToNumber(randomTarget.id, true);
+                }
+            }, 7000);
+        });
+
+        // ==========================================================
+        // 5. LEFT PANEL: COUNTRY & SERVICE SELECTOR
+        // ==========================================================
+        function renderCountryOptions() {
+            const select = document.getElementById('select-country');
+            select.innerHTML = COUNTRIES.map(c => `
+                <option value="${c.code}">${c.flag} &nbsp;${c.name} (${c.dial})</option>
+            `).join('');
+        }
+
+        function renderServicePills() {
+            const grid = document.getElementById('service-grid');
+
+            grid.innerHTML = SERVICES.map(s => {
+                const isSelected = s.id === selectedServiceId;
+                return `
+                    <button type="button" onclick="selectService('${s.id}')" class="flex items-center gap-2 p-2.5 rounded-xl border text-left transition ${isSelected ? 'border-blue-600 bg-blue-50/80 ring-2 ring-blue-600/20' : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'}">
+                        <i data-lucide="${s.icon}" class="w-4 h-4 ${s.color} shrink-0"></i>
+                        <span class="text-xs font-bold text-navy-900 truncate">${s.name}</span>
+                    </button>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function selectService(serviceId) {
+            selectedServiceId = serviceId;
+            renderServicePills();
+            updateOrderSummary();
+        }
+
+        function updateOrderSummary() {
+            selectedCountryCode = document.getElementById('select-country').value;
+            const country = COUNTRIES.find(c => c.code === selectedCountryCode) || COUNTRIES[0];
+            const service = SERVICES.find(s => s.id === selectedServiceId) || SERVICES[0];
+
+            document.getElementById('country-stock-badge').textContent = `${country.stock} pcs available`;
+            document.getElementById('selected-summary-label').textContent = `${country.flag} ${country.name} • ${service.name}`;
+            renderServicePills();
+        }
+
+        function handleGetVirtualNumber() {
+            const country = COUNTRIES.find(c => c.code === selectedCountryCode) || COUNTRIES[0];
+            const service = SERVICES.find(s => s.id === selectedServiceId) || SERVICES[0];
+
+            // Generate new active virtual number
+            const newNumberObj = {
+                id: 'ACT-' + Math.floor(1000 + Math.random() * 9000),
+                countryCode: country.code,
+                flag: country.flag,
+                countryName: country.name,
+                phone: country.sampleFormat(),
+                serviceId: service.id,
+                serviceName: service.name,
+                secondsRemaining: 900, // 15:00 minutes
+                status: 'WAITING',
+                messages: []
+            };
+
+            activeNumbers.unshift(newNumberObj);
+            setActiveFilter('ALL');
+            renderActiveNumbers();
+            showToast(`Activated ${newNumberObj.phone} for ${service.name}`);
+        }
+
+        // ==========================================================
+        // 6. ACTIVE NUMBERS & LIVE SMS INBOX RENDERING
+        // ==========================================================
+        function setActiveFilter(filter) {
+            activeFilter = filter;
+            document.querySelectorAll('.filter-tab').forEach(btn => {
+                if (btn.dataset.filter === filter) {
+                    btn.classList.add('bg-navy-900', 'text-white');
+                    btn.classList.remove('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
+                } else {
+                    btn.classList.remove('bg-navy-900', 'text-white');
+                    btn.classList.add('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
+                }
+            });
+            renderActiveNumbers();
+        }
+
+        function renderActiveNumbers() {
+            const searchInput = document.getElementById('search-active-input');
+            const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+            const grid = document.getElementById('active-numbers-grid');
+            const emptyState = document.getElementById('empty-active-state');
+            if (!grid || !emptyState) return;
+
+            // Update counters
+            const totalCount = activeNumbers.length;
+            const waitingCount = activeNumbers.filter(n => n.status === 'WAITING').length;
+            const receivedCount = activeNumbers.filter(n => n.status === 'RECEIVED').length;
+
+            document.getElementById('header-active-count').textContent = totalCount;
+            document.getElementById('active-total-pill').textContent = totalCount;
+            document.getElementById('count-all').textContent = totalCount;
+            document.getElementById('count-waiting').textContent = waitingCount;
+            document.getElementById('count-received').textContent = receivedCount;
+
+            // Filter list
+            const filtered = activeNumbers.filter(item => {
+                const matchesTab = activeFilter === 'ALL' || item.status === activeFilter;
+                const matchesQuery = 
+                    item.phone.toLowerCase().includes(query) ||
+                    item.serviceName.toLowerCase().includes(query) ||
+                    item.countryName.toLowerCase().includes(query);
+                return matchesTab && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(item => {
+                const isReceived = item.status === 'RECEIVED';
+                const latestMsg = item.messages[0];
+
+                return `
+                    <div class="bg-white rounded-2xl shadow-sm border ${isReceived ? 'border-emerald-300 ring-1 ring-emerald-500/20' : 'border-slate-200/90'} overflow-hidden flex flex-col justify-between transition-all hover:shadow-md">
+                        
+                        <!-- Card Top Header -->
+                        <div>
+                            <div class="px-4 py-3 bg-slate-50/90 border-b border-slate-100 flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-lg leading-none">${item.flag}</span>
+                                    <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-navy-900 text-white">${item.serviceName}</span>
+                                </div>
+
+                                <!-- Live Countdown Badge -->
+                                <div class="flex items-center gap-1.5 text-xs font-mono font-bold px-2.5 py-1 rounded-lg ${isReceived ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">
+                                    <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                                    <span id="timer-${item.id}">${formatSeconds(item.secondsRemaining)}</span>
+                                </div>
+                            </div>
+
+                            <!-- Phone Number & 1-Click Copy Row -->
+                            <div class="p-4 pb-3 flex items-center justify-between gap-2">
+                                <div>
+                                    <p class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Virtual Number (${item.countryName})</p>
+                                    <p class="font-mono font-extrabold text-base sm:text-lg text-navy-900 tracking-tight select-all">${item.phone}</p>
+                                </div>
+                                <button onclick="copyToClipboard('${item.phone}', 'Phone number copied!')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-blue-600 hover:text-white text-slate-700 font-bold text-xs transition flex items-center gap-1.5 shrink-0">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>Copy</span>
+                                </button>
+                            </div>
+
+                            <!-- Live SMS / OTP Inbox Box -->
+                            <div class="px-4 pb-4">
+                                ${isReceived && latestMsg ? `
+                                    <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-3 space-y-2">
+                                        <div class="flex items-center justify-between">
+                                            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 uppercase tracking-wider">
+                                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span> OTP Received (${latestMsg.time})
+                                            </span>
+                                            <button onclick="copyToClipboard('${latestMsg.otp}', 'OTP ${latestMsg.otp} copied!')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-mono font-bold text-xs shadow-sm transition flex items-center gap-1">
+                                                <i data-lucide="copy" class="w-3 h-3"></i>
+                                                <span>Copy ${latestMsg.otp}</span>
+                                            </button>
+                                        </div>
+                                        <p class="text-xs text-slate-700 bg-white/90 p-2.5 rounded-lg border border-emerald-100 leading-relaxed">
+                                            ${latestMsg.text.replace(latestMsg.otp, `<strong class="font-mono text-sm text-navy-900 bg-emerald-100 px-1.5 py-0.5 rounded">${latestMsg.otp}</strong>`)}
+                                        </p>
+                                        ${item.messages.length > 1 ? `<p class="text-[11px] text-emerald-700 font-semibold">+ ${item.messages.length - 1} earlier SMS received on this number</p>` : ''}
+                                    </div>
+                                ` : `
+                                    <div class="bg-slate-50 border border-dashed border-slate-300 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                                        <div class="flex items-center gap-2.5">
+                                            <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                                                <i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-xs font-bold text-navy-900">Waiting for incoming SMS...</p>
+                                                <p class="text-[11px] text-slate-500">Paste number into ${item.serviceName} to trigger OTP</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `}
+                            </div>
+                        </div>
+
+                        <!-- Card Footer Action Controls -->
+                        <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <button onclick="deliverSmsToNumber('${item.id}', false)" class="flex-1 py-2 px-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
+                                <i data-lucide="message-square-plus" class="w-3.5 h-3.5"></i>
+                                <span>${isReceived ? 'Request Another SMS' : 'Simulate SMS'}</span>
+                            </button>
+
+                            <button onclick="releaseNumber('${item.id}')" class="py-2 px-3 rounded-lg ${isReceived ? 'bg-slate-200 hover:bg-slate-300 text-slate-700' : 'bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200'} font-bold text-xs transition flex items-center gap-1" title="${isReceived ? 'Complete & Archive' : 'Cancel Number'}">
+                                <i data-lucide="${isReceived ? 'check' : 'x-circle'}" class="w-3.5 h-3.5"></i>
+                                <span>${isReceived ? 'Done' : 'Cancel'}</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // ==========================================================
+        // 7. SMS DELIVERY, SIMULATION & NUMBER RELEASE ACTIONS
+        // ==========================================================
+        function deliverSmsToNumber(id, isAutoBanner = false) {
+            const target = activeNumbers.find(n => n.id === id);
+            if (!target) return;
+
+            const service = SERVICES.find(s => s.id === target.serviceId) || SERVICES[0];
+            const otp = generateOtpCode();
+            const smsText = service.template(otp);
+
+            target.status = 'RECEIVED';
+            target.messages.unshift({
+                otp: otp,
+                text: smsText,
+                time: 'Just now'
+            });
+
+            renderActiveNumbers();
+
+            // Show top-right live incoming SMS notification banner
+            showSmsBanner(target.serviceName, target.phone, otp);
+            if (!isAutoBanner) {
+                showToast(`OTP ${otp} delivered to ${target.phone}`);
+            }
+        }
+
+        function simulateNextWaitingSms() {
+            const waiting = activeNumbers.find(n => n.status === 'WAITING');
+            if (waiting) {
+                deliverSmsToNumber(waiting.id, false);
+            } else if (activeNumbers.length > 0) {
+                deliverSmsToNumber(activeNumbers[0].id, false);
+            } else {
+                showToast('No active numbers available. Rent one on the left!', 'alert-circle');
+            }
+        }
+
+        function releaseNumber(id) {
+            const idx = activeNumbers.findIndex(n => n.id === id);
+            if (idx === -1) return;
+
+            const item = activeNumbers[idx];
+            const hadSms = item.messages.length > 0;
+
+            if (!hadSms) {
+                showToast(`Number ${item.phone} cancelled`);
+            } else {
+                showToast(`Session completed for ${item.phone}`);
+            }
+
+            smsHistory.unshift({
+                phone: item.phone,
+                flag: item.flag,
+                service: item.serviceName,
+                otp: hadSms ? item.messages[0].otp : '—',
+                status: hadSms ? 'Completed' : 'Cancelled'
+            });
+
+            activeNumbers.splice(idx, 1);
+            renderActiveNumbers();
+            renderHistoryTable();
+        }
+
+        function toggleAutoSmsMode() {
+            autoSmsEnabled = document.getElementById('auto-sms-toggle').checked;
+            showToast(autoSmsEnabled ? 'Auto-Receive Demo SMS enabled' : 'Auto-Receive Demo SMS paused');
+        }
+
+        // ==========================================================
+        // 8. HISTORY TABLE & NOTIFICATIONS
+        // ==========================================================
+        function renderHistoryTable() {
+            const tbody = document.getElementById('history-table-body');
+            document.getElementById('history-count-badge').textContent = `${smsHistory.length} records`;
+
+            tbody.innerHTML = smsHistory.map(row => `
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="py-3 px-4 font-mono font-semibold text-navy-900 whitespace-nowrap">${row.flag} ${row.phone}</td>
+                    <td class="py-3 px-4 font-semibold text-slate-700">${row.service}</td>
+                    <td class="py-3 px-4">
+                        ${row.otp !== '—' 
+                            ? `<span class="font-mono font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">${row.otp}</span>` 
+                            : `<span class="text-slate-400">—</span>`}
+                    </td>
+                    <td class="py-3 px-4 text-right">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold ${row.status === 'Completed' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}">
+                            ${row.status}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function copyToClipboard(text, message) {
+            const helper = document.getElementById('clipboard-helper');
+            helper.value = text;
+            helper.select();
+            try {
+                document.execCommand('copy');
+                showToast(message);
+            } catch (e) {
+                showToast(`Copied: ${text}`);
+            }
+        }
+
+        function showSmsBanner(service, phone, otp) {
+            const banner = document.getElementById('sms-alert-banner');
+            document.getElementById('banner-service').textContent = `${service} • New OTP`;
+            document.getElementById('banner-phone').textContent = phone;
+            document.getElementById('banner-otp').textContent = otp;
+            document.getElementById('banner-copy-btn').onclick = () => copyToClipboard(otp, `OTP ${otp} copied!`);
+
+            banner.classList.remove('translate-x-[120%]', 'opacity-0', 'pointer-events-none');
+            banner.classList.add('translate-x-0', 'opacity-100');
+
+            clearTimeout(window.smsBannerTimer);
+            window.smsBannerTimer = setTimeout(hideSmsBanner, 5500);
+        }
+
+        function hideSmsBanner() {
+            const banner = document.getElementById('sms-alert-banner');
+            banner.classList.add('translate-x-[120%]', 'opacity-0', 'pointer-events-none');
+            banner.classList.remove('translate-x-0', 'opacity-100');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('action-toast');
+            document.getElementById('toast-msg').textContent = msg;
+
+            toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
